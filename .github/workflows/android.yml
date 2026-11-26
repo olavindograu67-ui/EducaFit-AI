@@ -1,0 +1,35 @@
+name: Gerar APK EducaFit AI PRO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extrair projeto
+        run: |
+          unzip -o EducaFit_AI_PRO_Android_Reconstruido.zip -d projeto
+          cd projeto
+          ls -la
+
+      - name: Compilar APK
+        run: |
+          cd projeto
+          gradle assembleDebug
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: EducaFit-AI-PRO-APK
+          path: projeto/**/build/outputs/apk/debug/*.apk
